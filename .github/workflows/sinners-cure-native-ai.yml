@@ -1,4 +1,4 @@
-name: Sinner's Cure native AI
+name: Sinner's Help native AI
 
 # Checks the optional larger AI from Settings (Qwen2.5 1.5B, run by llama.cpp natively on the
 # phone) without a phone: builds the app's own engine (android/app/src/main/cpp/llm_engine.cpp)
@@ -12,6 +12,7 @@ on:
       - "sinners-cure/scripts/native-ai/**"
       - "sinners-cure/scripts/fetch-llama.sh"
       - "sinners-cure/src/lib/counsel/native-ai.ts"
+      - "sinners-cure/src/lib/counsel/llm.ts"
       - ".github/workflows/sinners-cure-native-ai.yml"
   workflow_dispatch:
 

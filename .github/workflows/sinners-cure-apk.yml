@@ -1,6 +1,6 @@
-name: Sinner's Cure APK
+name: Sinner's Help APK
 
-# Builds the offline Sinner's Cure Android app from the sinners-cure/ folder.
+# Builds the offline Sinner's Help Android app from the sinners-cure/ folder.
 # Every push that changes sinners-cure/ builds the APK and keeps it on the run page.
 # A commit message containing [release] also publishes it on a GitHub Release page.
 on:
@@ -87,19 +87,19 @@ jobs:
           ./gradlew assembleDebug --no-daemon 2>&1 | tee -a ../build.log
 
       - name: Name the APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk SinnersCure.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk SinnersHelp.apk
 
       # The larger AI needs libsinnerscure_llm, libllama, libggml* and the libggml-cpu-* variants.
       - name: List the AI libraries
         run: |
-          libs=$(unzip -l SinnersCure.apk | grep -o 'lib/arm64-v8a/lib\(sinnerscure_llm\|llama\|ggml\)[^ ]*' | sort | tr '\n' ' ')
+          libs=$(unzip -l SinnersHelp.apk | grep -o 'lib/arm64-v8a/lib\(sinnerscure_llm\|llama\|ggml\)[^ ]*' | sort | tr '\n' ' ')
           echo "::notice title=AI libraries::$libs"
           echo "$libs" | grep -q libggml-cpu || echo "::warning title=AI libraries::no libggml-cpu variants in the APK"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: SinnersCure-apk
-          path: sinners-cure/SinnersCure.apk
+          name: SinnersHelp-apk
+          path: sinners-cure/SinnersHelp.apk
 
       - name: Publish the release
         if: contains(github.event.head_commit.message, '[release]')
@@ -107,14 +107,14 @@ jobs:
         with:
           tag_name: sinners-cure-build-${{ github.run_number }}
           target_commitish: ${{ github.sha }}
-          name: Sinner's Cure build ${{ github.run_number }}
+          name: Sinner's Help build ${{ github.run_number }}
           make_latest: false
-          files: sinners-cure/SinnersCure.apk
+          files: sinners-cure/SinnersHelp.apk
           body: |
-            Sinner's Cure Android app, build ${{ github.run_number }}. Works fully offline.
-            Download SinnersCure.apk on your phone and open it to install.
+            Sinner's Help Android app, build ${{ github.run_number }}. Works fully offline.
+            Download SinnersHelp.apk on your phone and open it to install.
             If Android asks, allow installing apps from this source.
-            To add the widget: long-press your home screen, tap Widgets, then find Sinner's Cure.
+            To add the widget: long-press your home screen, tap Widgets, then find Sinner's Help.
 
       # Logs are not always readable from outside; put the end of the log in an annotation.
       - name: Report the failure

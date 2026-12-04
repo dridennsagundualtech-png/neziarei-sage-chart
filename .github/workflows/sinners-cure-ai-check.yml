@@ -1,4 +1,4 @@
-name: Sinner's Cure AI check
+name: Sinner's Help AI check
 
 # Downloads the optional AI model from Hugging Face and runs it on a few questions in a headless
 # browser, to see how it writes from the verses. It does not build or publish an APK.

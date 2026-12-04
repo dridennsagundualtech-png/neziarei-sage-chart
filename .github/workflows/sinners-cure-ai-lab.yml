@@ -1,4 +1,4 @@
-name: Sinner's Cure AI lab
+name: Sinner's Help AI lab
 
 # Runs the optional AI model natively (llama.cpp through node-llama-cpp) on sample questions, with
 # the app's own search, prompt and checks, and compares a few prompt settings. Much quicker than the

@@ -1,4 +1,4 @@
-name: Sinner's Cure AI speed
+name: Sinner's Help AI speed
 
 # Times the optional AI model in a browser (wllama), comparing model files on one thread and with
 # several threads, to choose the fastest file for phones. It does not build or publish an APK.
