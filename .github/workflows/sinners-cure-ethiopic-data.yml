@@ -1,8 +1,8 @@
 name: Sinner's Help Ethiopian reference data
 
 # Builds the Ethiopian Canon (Reference) library from public-domain English texts
-# (sinners-cure/scripts/ethiopic/build.py) and uploads it for review. It does not change the
-# repository: the reviewed files are committed to sinners-cure/public/ethiopic/ by hand.
+# (sinners-cure/scripts/ethiopic/build.py) and commits it to sinners-cure/public/ethiopic/ on this
+# branch, for review before it is released.
 on:
   push:
     branches: [claude/pensive-mayer-hv076v]
@@ -15,6 +15,9 @@ defaults:
   run:
     working-directory: sinners-cure
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -25,9 +28,12 @@ jobs:
         run: |
           python3 -I scripts/ethiopic/build.py /tmp/eth-work /tmp/ethiopic
           cat /tmp/eth-work/report.md >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ethiopic
-          path: |
-            /tmp/ethiopic
-            /tmp/eth-work
+      - name: Commit the library
+        run: |
+          rm -rf public/ethiopic && mkdir -p public/ethiopic && cp /tmp/ethiopic/* public/ethiopic/
+          cp /tmp/eth-work/report.md /tmp/ethiopic-report.md
+          git add public/ethiopic
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Ethiopian reference: rebuild the library from public-domain texts"
+          git push origin HEAD:${{ github.ref_name }}
