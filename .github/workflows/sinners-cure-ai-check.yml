@@ -29,7 +29,9 @@ jobs:
         run: |
           (bun install --frozen-lockfile || bun install)
           bash scripts/fetch-models.sh
-          npx playwright install --with-deps chromium
+          # The runner has Google Chrome; installing Playwright's Chromium with its packages is slow.
+          if command -v google-chrome >/dev/null; then echo "AI_CHECK_CHANNEL=chrome" >> "$GITHUB_ENV"
+          else npx playwright install --with-deps chromium; fi
       - name: Build
         run: bun run build
       - name: Run the AI on sample questions
