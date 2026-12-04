@@ -1,0 +1,33 @@
+name: Sinner's Help Ethiopian reference data
+
+# Builds the Ethiopian Canon (Reference) library from public-domain English texts
+# (sinners-cure/scripts/ethiopic/build.py) and uploads it for review. It does not change the
+# repository: the reviewed files are committed to sinners-cure/public/ethiopic/ by hand.
+on:
+  push:
+    branches: [claude/pensive-mayer-hv076v]
+    paths:
+      - "sinners-cure/scripts/ethiopic/**"
+      - ".github/workflows/sinners-cure-ethiopic-data.yml"
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: sinners-cure
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build the library
+        run: |
+          python3 -I scripts/ethiopic/build.py /tmp/eth-work /tmp/ethiopic
+          cat /tmp/eth-work/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ethiopic
+          path: |
+            /tmp/ethiopic
+            /tmp/eth-work
